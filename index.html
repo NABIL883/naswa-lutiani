@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Untuk Naswa Lutfiani</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      overflow: hidden;
+      color: white;
+    }
+
+    .container {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(12px);
+      padding: 40px;
+      border-radius: 25px;
+      max-width: 650px;
+      box-shadow: 0 0 40px rgba(255, 105, 180, 0.6);
+      animation: fadeIn 2s ease;
+    }
+
+    .photo {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid rgba(255,255,255,0.8);
+      box-shadow: 0 0 30px rgba(255, 182, 193, 0.9);
+      margin-bottom: 20px;
+      animation: glow 3s infinite alternate;
+    }
+
+    h1 {
+      font-size: 2.4rem;
+      margin-bottom: 20px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    p {
+      font-size: 1.15rem;
+      line-height: 1.9;
+      margin-bottom: 30px;
+    }
+
+    .btn-love {
+      padding: 15px 40px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(45deg, #ff4d6d, #ffb3c6);
+      color: white;
+      cursor: pointer;
+      animation: pulseGlow 2s infinite;
+      transition: transform 0.3s ease;
+    }
+
+    .btn-love:hover {
+      transform: scale(1.15);
+    }
+
+    .hearts span {
+      position: absolute;
+      bottom: -50px;
+      font-size: 22px;
+      animation: rise 6s infinite ease-in;
+      opacity: 0.8;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 10px #fff; }
+      50% { box-shadow: 0 0 35px #ffdde1, 0 0 60px #ff4d6d; }
+      100% { box-shadow: 0 0 10px #fff; }
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0 0 15px #fff; }
+      to { box-shadow: 0 0 40px #ffb6c1; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-800px) scale(1.6); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="music" autoplay loop muted>
+    <source src="mabuk-cinta.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="container">
+    <!-- GANTI foto-naswa.jpg dengan foto dia -->
+    <img src="foto-naswa.jpg" alt="Naswa Lutfiani" class="photo" />
+
+    <h1>Naswa Lutfiani 🤍</h1>
+    <p>
+      Di setiap malam yang sunyi, namamu selalu datang lebih dulu.
+      Ada rindu yang tak bisa aku jelaskan selain dengan diam dan doa.
+      <br><br>
+      Naswa…
+      kalau jarak adalah ujian, maka rindu ini adalah buktinya.
+      Aku kangen kamu, dengan cara yang paling tenang tapi paling dalam.
+    </p>
+    <button class="btn-love" onclick="unmuteMusic()">Aku Juga Kangen Kamu 💗</button>
+  </div>
+
+  <div class="hearts"></div>
+
+  <script>
+    const music = document.getElementById('music');
+
+    window.addEventListener('load', () => {
+      music.play();
+    });
+
+    function unmuteMusic() {
+      music.muted = false;
+      createHearts();
+    }
+
+    function createHearts() {
+      const hearts = document.querySelector('.hearts');
+      for (let i = 0; i < 25; i++) {
+        const span = document.createElement('span');
+        span.innerHTML = '❤';
+        span.style.left = Math.random() * 100 + 'vw';
+        span.style.animationDuration = (Math.random() * 3 + 3) + 's';
+        hearts.appendChild(span);
+
+        setTimeout(() => span.remove(), 6000);
+      }
+    }
+  </script>
+
+</body>
+</html>
